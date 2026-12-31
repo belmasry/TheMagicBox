@@ -1,0 +1,26 @@
+[package]
+name = "the-magic-box"
+version = "0.1.0"
+edition = "2024"
+description = "The Magic Box — Pure Rust anti-procrastination course video player with encrypted session codes and auto-lock monitoring"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts", "persistence", "clipboard"] }
+egui = "0.38.1"
+arboard = "3"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+aes-gcm = "0.10"
+base64 = "0.22"
+rand = "0.8"
+sha2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+raw-window-handle = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }

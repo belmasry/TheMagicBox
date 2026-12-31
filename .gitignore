@@ -1,0 +1,29 @@
+# Rust build artifacts
+/target/
+/dist/
+/profiles/
+**/*.rs.bk
+*.pdb
+
+# Cargo lock is usually kept for binary apps; remove comment if you prefer ignoring it
+# Cargo.lock
+
+# Portable external binaries (mpv.exe, yt-dlp.exe)
+/bin/*.exe
+/bin/*.dll
+
+# Local SQLite database & WAL files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Generated Markdown exports
+/exports/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
