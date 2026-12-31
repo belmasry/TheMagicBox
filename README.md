@@ -22,3 +22,46 @@ A minimalist, anti-procrastination Windows desktop course-video player built in 
   ```powershell
   winget install -e --id mpv-player.mpv
   winget install -e --id yt-dlp.yt-dlp
+  ```
+
+1. Clone and inspect:
+   ```powershell
+   git clone https://github.com/belmasry/TheMagicBox.git
+   cd TheMagicBox
+   ```
+2. Stage portable binaries: Place `mpv.exe` and `yt-dlp.exe` inside `.\bin\`.
+3. Verify, test, and build release:
+   ```powershell
+   cargo check
+   cargo test
+   cargo build --release
+   ```
+4. Run in an isolated profile (recommended for testing/demos):
+   ```powershell
+   $root = Get-Location
+   $profileDir = Join-Path $root "profiles\magicbox_verify"
+   New-Item -ItemType Directory -Force -Path (Join-Path $profileDir "bin") | Out-Null
+   Copy-Item (Join-Path $root "bin\*") -Destination (Join-Path $profileDir "bin\") -Recurse -Force
+   Copy-Item (Join-Path $root "target\release\the-magic-box.exe") -Destination $profileDir -Force
+   Set-Location $profileDir
+   .\the-magic-box.exe
+   ```
+
+## Security, Privacy & Trade-Offs
+
+- **`FL1:` Sharing:** Authenticated AES-256-GCM payloads avoid plaintext URLs in exports/logs. Cross-device sharing without out-of-band key exchange remains a known trade-off for purely local desktop apps.
+- **OSD & Capture Hygiene:** `stats` / `file-info` metadata overlays are neutralized/sanitized to reduce accidental channel-URL leaks during screenshots. Always verify **Temp Share** state before recording demos.
+
+## Project Structure
+
+```text
+src/
+  main.rs          # Entry point, profile flags, OS window, relaunch
+  app.rs           # App state machine, Library-first UI, sweeps
+  models.rs        # Domain models & helpers
+  db.rs            # SQLite schema, PIN hashing, CRUD, notes/progress
+  crypto.rs        # FL1: AES-256-GCM encryption/decryption
+  monitor.rs       # Availability checks & deadline lock logic
+  player.rs        # mpv/yt-dlp resolution, process & HWND shield control
+  ui/              # Library, PIN-gated Admin, and player views
+```
